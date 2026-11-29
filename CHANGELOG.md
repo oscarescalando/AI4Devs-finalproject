@@ -3,6 +3,10 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/); versionado SemVer.
 
+## [0.43.1] - 2026-11-29
+### 📝 Documentación
+- **Índice de tiques al día**: TQ-016 pasa a `hecho` — sus fases (TQ-017..019) cerraron el 27/11 y el índice quedó con el plan en `abierto`; el propio tique ya estaba cerrado. Sincronización previa a publicar los tiques como issues de documentación en GitHub (todos cerrados).
+
 ## [0.43.0] - 2026-11-29
 ### 🚀 Agregado
 - **Detección y fusión de personas duplicadas** (TQ-056 · RF-24/ISSUE-059 heredadas, plan TQ-054): pantalla «Duplicados» del directorio (directory.view) con los pares candidatos — mismo documento (señal fuerte) o mismo nombre y nacimiento (señal suave: homónimos posibles) — documento enmascarado (RNF-13) y canónica = quien arrastra más inscripciones. La fusión (`directory.write` + confirmación explícita que advierte que la cuenta de la duplicada se elimina) es transaccional: reasigna inscripciones (los resultados siguen a su entry), descarta memberships redundantes (UNIQUE a salvo), rechaza ANTES de tocar nada el conflicto de ambas inscritas en el mismo evento (INV-04) con el evento nombrado, y deja auditoría en `person_merges` (RNF-16): actor, canónica y snapshot de la duplicada — la fila desaparece, la evidencia queda. Suite a **588 tests** (10 nuevas).
