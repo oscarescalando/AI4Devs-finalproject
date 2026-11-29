@@ -60,3 +60,5 @@
 | [TQ-054](TQ-054-dominio-dorsales-duplicados.md) | Dorsales automáticos por rango y duplicados de persona | hecho | plan | P1 | ISSUE-063 (RF-29), ISSUE-059 (RF-24) — heredadas | — | 2026-11-29 |
 | [TQ-055](TQ-055-rangos-dorsales.md) | Rangos de dorsal por carrera (RF-29) | hecho | feature | P1 | ISSUE-063 (RF-29) — heredada | TQ-054 | 2026-11-29 |
 | [TQ-056](TQ-056-duplicados.md) | Detección y fusión auditada de personas duplicadas (RF-24) | hecho | feature | P1 | ISSUE-059 (RF-24) — heredada | TQ-054 | 2026-11-29 |
+| [TQ-057](TQ-057-seeder-demo-completo.md) | Seeder con demo completa (llegadas, check-in y rango de dorsales) | hecho | feature | P2 | ISSUE-155 (heredada), soporte demo | — | 2026-11-29 |
+| [TQ-058](TQ-058-navegacion-publica.md) | Navegación pública (menú superior, tema claro, Acerca de y pie) | hecho | feature | P2 | ISSUE-167 | — | 2026-11-29 |

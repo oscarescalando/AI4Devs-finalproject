@@ -510,7 +510,10 @@ input[type="checkbox"].form-check { width: 16px; height: 16px; accent-color: var
 .brand-mark-hero { width: 64px; height: 64px; border-radius: 16px; font-size: 1.75rem; }
 
 /* Pantallas públicas: siempre oscuras (§1.6) */
-.public-body { color-scheme: dark; }
+/* Superficie pública (ISSUE-167): el esquema sigue el tema compartido
+   (tc.theme + .dark), oscuro por defecto con vista clara opcional. */
+.public-body { color-scheme: light; }
+.dark .public-body { color-scheme: dark; }
 
 /* Texto de cuerpo (§2: estilos en theme.css, no inline en vistas) */
 .text-body { color: var(--tc-text-2); }

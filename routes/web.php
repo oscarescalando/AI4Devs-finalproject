@@ -25,6 +25,10 @@ Route::get('/', function () {
     ]);
 });
 
+// Acerca de (ISSUE-167, TQ-058): página pública con el resumen del
+// aplicativo; misma navegación y pie que el resto de la superficie pública.
+Route::view('/about', 'about')->name('about');
+
 // Pantalla pública de clasificación en vivo (ISSUE-137, corte 1: sondeo).
 Volt::route('/e/{slug}', 'public.leaderboard-page')->name('public.event');
 

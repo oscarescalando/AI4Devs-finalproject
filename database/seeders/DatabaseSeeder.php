@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Actions\Results\RecalculateEventResults;
 use App\Models\Account;
+use App\Models\BibRange;
 use App\Models\Category;
 use App\Models\Entry;
 use App\Models\Event;
@@ -13,11 +15,13 @@ use App\Models\Person;
 use App\Models\Race;
 use App\Models\Region;
 use App\Models\Team;
+use App\Models\TimingMark;
 use App\Models\Wave;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Seeder del primer corte (enmienda ADR-015): 100 % sintético.
@@ -184,6 +188,60 @@ class DatabaseSeeder extends Seeder
                 'bib' => $bib++,
                 'status' => 'registered',
             ]);
+        }
+
+        // --- Día de carrera sembrado (TQ-057): la demo se VE desde el
+        //     arranque — rango de dorsales, check-in parcial y llegadas del
+        //     día con su recálculo. Todo determinista por dorsal: el mismo
+        //     seed produce la misma carrera. Tras TC_DEMO_DAY_OF_RACE
+        //     (false en la suite: los tests que siembran cuentan marcas). ---
+        if (config('tc-ui.demo.day_of_race', true)) {
+            BibRange::query()->create([
+                'race_id' => $race21k->id,
+                'bib_from' => 100,
+                'bib_to' => 500,
+            ]);
+
+            /** @var Collection<int, Entry> $seedEntries */
+            $seedEntries = Entry::query()->where('event_id', $event->id)->orderBy('bib')->get();
+
+            // Check-in ~70% (determinista) para los KPI Confirmados del tablero.
+            foreach ($seedEntries->values() as $i => $entry) {
+                if ($i % 10 < 7) {
+                    $entry->update(['checked_in_at' => $eventDate->setTime(6, 15 + ($i % 30), 0)]);
+                }
+            }
+
+            // Llegadas: 60% de los individuales + 2 de los 4 equipos. Duración
+            // por distancia con dispersión determinista por dorsal; la marca
+            // cae en la fecha del evento (la del día en que corre el seeder).
+            foreach ($seedEntries->values() as $i => $entry) {
+                $arrives = $entry->team_id !== null ? $i >= $seedEntries->count() - 2 : $i % 5 < 3;
+
+                if (! $arrives) {
+                    continue;
+                }
+
+                $is10k = $entry->race_id === $race10k->id;
+                $baseMinutes = $is10k ? 42 : 95;
+                $spreadMs = (($entry->bib * 7919) % ($is10k ? 28 : 55)) * 60_000
+                    + ($entry->bib * 104_729) % 60_000;
+
+                $captured = CarbonImmutable::parse((string) $entry->wave->actual_start_at)
+                    ->addMilliseconds($baseMinutes * 60_000 + $spreadMs);
+
+                TimingMark::query()->create([
+                    'event_id' => $event->id,
+                    'entry_id' => $entry->id,
+                    'client_mark_id' => (string) Str::uuid(),
+                    'captured_at' => $captured,
+                    'device_time_ms' => $captured->getTimestampMs(),
+                    'source' => 'station',
+                ]);
+            }
+
+            // El motor escribe los resultados: ranking público con datos (INV-07).
+            (new RecalculateEventResults)($event->id);
         }
 
         $this->command?->info('Seed listo: evento '.$event->name.' ('.$event->ulid.')');

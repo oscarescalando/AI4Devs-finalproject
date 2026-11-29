@@ -30,6 +30,14 @@ return [
         'athlete' => 'ui.roles.athlete',
     ],
 
+    // Demo (TQ-057): siembra también el "día de carrera" (rango de dorsales,
+    // check-in parcial y llegadas con recálculo) para ver la pantalla pública
+    // con datos desde el arranque. En la suite de pruebas se apaga para no
+    // contaminar los conteos absolutos de los tests que usan el seeder.
+    'demo' => [
+        'day_of_race' => env('TC_DEMO_DAY_OF_RACE', true),
+    ],
+
     // Límites de la importación de inscripciones (ISSUE-166, TQ-046): el
     // archivo vive en storage/app/import (ignorado por git) y se borra al
     // terminar; max_kb es el techo del validador de subida y max_rows el

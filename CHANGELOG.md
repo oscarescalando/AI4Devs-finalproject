@@ -3,6 +3,14 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/); versionado SemVer.
 
+## [0.45.0] - 2026-11-29
+### 🚀 Agregado
+- **Navegación pública** (TQ-058 · ISSUE-167): menú superior compartido en toda la superficie pública (portada `/`, evento `/e/{slug}` y la nueva **Acerca de**) con marca, Inicio, Acerca de, acceso a Iniciar sesión/Ir al panel y **conmutador de vista clara** reutilizando el mecanismo del panel (`tc.theme` + `.dark`); pie de página con copyright y año en curso. Vista `Acerca de` (`/about`) con el resumen del aplicativo y sus puntos clave. Portada y clasificación pública migradas de utilidades oscuras fijas a variables del tema (claro/oscuro real). Ajuste: `/about` en la lista blanca de rutas públicas del test de middleware. Suite a **594 tests** (4 nuevas).
+
+## [0.44.0] - 2026-11-29
+### 🚀 Agregado
+- **Día de carrera sembrado** (TQ-057): `migrate:fresh --seed` deja el evento demo LISTO PARA VER — llegadas del día en que corre el seeder (~60% de los individuales + 2 equipos, deterministas por dorsal, sobre la salida real de cada oleada) con su recálculo (ranking público con datos), check-in parcial (~70%) para los KPI del tablero de salidas y **rango de dorsales 100–500** en la 21K. Tras `TC_DEMO_DAY_OF_RACE` (true por defecto; false en la suite para no contaminar conteos absolutos). Suite a **592 tests** (2 nuevas).
+
 ## [0.43.1] - 2026-11-29
 ### 📝 Documentación
 - **Índice de tiques al día**: TQ-016 pasa a `hecho` — sus fases (TQ-017..019) cerraron el 27/11 y el índice quedó con el plan en `abierto`; el propio tique ya estaba cerrado. Sincronización previa a publicar los tiques como issues de documentación en GitHub (todos cerrados).

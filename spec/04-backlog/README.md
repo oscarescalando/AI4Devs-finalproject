@@ -150,7 +150,7 @@ Issues nuevas que no pertenecen a una sola pantalla (continúan la numeración I
 
 | ID | Título | Tipo | Prio | Est. | Resumen | Depende de |
 |---|---|---|---|---|---|---|
-| ISSUE-153 | dompdf y planillas de inscripción PDF | feature | P2 | M | Planillas de inscripción en PDF (RF-36): planilla por inscripción y en blanco, plantilla por organizador, descarga desde la inscripción; dompdf como dependencia declarada | ISSUE-129 |
+| ISSUE-167 | Navegación pública: menú superior, tema claro, Acerca de y pie | feature | P2 | M | Menú superior compartido en la superficie pública (portada `/` y evento `/e/{slug}`) con marca, portada, nueva página **Acerca de** (resumen del aplicativo), acceso a sesión/panel y conmutador de tema claro/oscuro (mecanismo `tc.theme` existente); pie de página con copyright y año en curso en las vistas públicas | ISSUE-137 || ISSUE-153 | dompdf y planillas de inscripción PDF | feature | P2 | M | Planillas de inscripción en PDF (RF-36): planilla por inscripción y en blanco, plantilla por organizador, descarga desde la inscripción; dompdf como dependencia declarada | ISSUE-129 |
 | ISSUE-154 | Importador XLSX transaccional con previsualización | feature | P1 | L | Ejecución **transaccional por lotes** con mapeo de columnas, previsualización, informe por fila y sin contraseñas por defecto (alineado con ISSUE-028 heredada); UI Livewire de carga y resultado sobre el motor de ISSUE-089/090 heredadas (que se mantienen); cubre CU-12/RF-64 | ISSUE-089, ISSUE-090, ISSUE-110 |
 | ISSUE-155 | Checklist de arranque limpio | docs | P1 | S | Lista verificable de que la base de datos nace de migraciones desde cero, los seeders son sintéticos sin datos reales de personas, no hay secretos en el repositorio (`.env.example` con marcadores, gitleaks) y no queda código muerto ni rutas fantasma | — |
 | ISSUE-156 | Endpoint idempotente de marcas del servidor | feature | P0 | M | `POST /api/v1/events/{e}/timing-marks`: lotes transaccionales, deduplicación por `client_mark_id`, asignación a inscripción por `(event_id, bib)`, huérfanas y respuesta por marca. **Trae al repo el primer corte de ISSUE-067 heredada** | ISSUE-157 |
@@ -343,6 +343,22 @@ dentro de este repositorio.
 - [x] Previsualización fiel (lo mostrado es lo que se ejecuta; nada silencioso).
 - [x] Ejecución por lotes transaccional: un lote fallido se reporta sin romper los anteriores; informe final por fila.
 - [x] Pruebas E2E del flujo con fixture sintético (nuevas, existentes, duplicados, errores) y 403 por rol.
+
+---
+
+### ISSUE-167 — Navegación pública: menú superior, tema claro, Acerca de y pie
+
+| Tipo | Prioridad | Estimación | Labels | Depende de |
+|---|---|---|---|---|
+| feature | P2 | M | `feature`, `frontend`, `public`, `ux` | ISSUE-137 |
+
+**Descripción.** La superficie pública (portada `/` y pantalla del evento `/e/{slug}`) gana navegación y presentación: un **menú superior compartido** (layout público) con marca, enlace a la portada, enlace a la nueva página **Acerca de** (vista pública con el resumen del aplicativo), acceso a **Iniciar sesión** (o al panel, si ya hay sesión) y el **conmutador de tema claro/oscuro** reutilizando el mecanismo existente (`tc.theme` + `.dark`). Un **pie de página** con copyright y año dinámico en las vistas públicas. Todo texto por `lang/es/ui.php`, sin PII y sin exponer nada nuevo (rutas públicas existentes más `/about`).
+
+**Criterios de aceptación**
+- [x] El menú superior aparece en portada, evento y Acerca de, con el conmutador de tema y el acceso a sesión (prueba).
+- [x] El tema claro/oscuro persiste entre vistas públicas y respeta la preferencia guardada (prueba del mecanismo compartido).
+- [x] `/about` es pública, muestra el resumen del aplicativo y usa el mismo layout (prueba).
+- [x] El pie muestra el copyright con el año en curso en las vistas públicas (prueba).
 
 ---
 

@@ -27,6 +27,7 @@ function routeInspectionPublicUris(): array
 {
     return [
         '/',
+        'about',
         'e/{slug}',
         'login',
         'station',
