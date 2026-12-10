@@ -1,6 +1,6 @@
 # TDChronos 2.0 — Sistema de cronometraje, resultados y liga de carreras
 
-> Documento de entrega del proyecto final (Entrega 1). La especificación completa del sistema (PRD, SRS, ADRs, backlog, DoD, invariantes, pruebas y roadmap) vive en [spec/README.md](spec/README.md); los prompts del curso, en [prompts.md](prompts.md).
+> Documento de entrega del proyecto final (Entrega final — rama `final-project-ol-gt`). La especificación completa del sistema (PRD, SRS, ADRs, backlog, DoD, invariantes, pruebas y roadmap) vive en [spec/README.md](spec/README.md); los prompts del curso, en [prompts.md](prompts.md).
 > **Autores:** Oscar Ramon Lobo Altuve (oscarescalando@gmail.com) · Gabriel Toro (gabrieltoro77@gmail.com).
 
 ## Índice
@@ -37,9 +37,11 @@ Es una reconstrucción completa desde cero sobre **Laravel 13 + Livewire 4 (stac
 
 https://github.com/oscarescalando/AI4Devs-finalproject
 
+No hay despliegue público: la evidencia de funcionamiento es el propio repositorio con **credenciales de prueba y pasos de verificación** (§1.4) — `php artisan migrate:fresh --seed` deja el evento demo con el día de carrera ya sembrado (llegadas, ranking recalculado y check-in parcial) y navegable en local.
+
 ### 0.5. URL o archivo comprimido del repositorio
 
-- Repositorio: https://github.com/oscarescalando/AI4Devs-finalproject (rama `feature/entrega-1-ol-gt`)
+- Repositorio: https://github.com/oscarescalando/AI4Devs-finalproject (rama de la entrega final: `final-project-ol-gt`)
 - Especificación del sistema: [spec/README.md](spec/README.md) · Prompts: [prompts.md](prompts.md)
 
 ---
@@ -60,19 +62,19 @@ Dar a organizadores y cronometradores una plataforma que garantice la **integrid
 
 ### **1.2. Características y funcionalidades principales:**
 
-**Alcance del primer corte (lo que se construye primero).** Un único camino completo de evento: el organizador **siembra el evento con seeders** (carreras, categorías, oleadas e inscritos con dorsales ya cargados — así la estación tiene con qué cruzar los dorsales), la **estación de meta offline** captura y sincroniza sin duplicar, el **servidor calcula la clasificación** y la **pantalla pública** la muestra en vivo sin iniciar sesión. El tiempo real arranca con sondeo periódico (2–5 s) y sube a Reverb cuando el flujo completo funcione — es el plan B ya previsto. Quedan para la **segunda versión**: la liga y sus standings, la importación XLSX, las planillas PDF, las correcciones con previsualización, el panel de salud, los backups cifrados y la doble estación. La tabla de marcas inmutable existe **desde el primer corte** (es el diferencial del sistema y es barata). En la lista siguiente, cada funcionalidad se marca como **[Corte 1]**, **[v2]** o **[Simulado]** (sembrado por seeders en el corte 1, con su pantalla de gestión en v2):
+**Estado real de la entrega (v0.45, [CHANGELOG.md](CHANGELOG.md)).** El ciclo de vida del evento está **operativo de punta a punta**: el organizador configura el evento (carreras, categorías, oleadas) desde el panel, gestiona el directorio de personas/equipos, inscribe por alta individual, de equipo o **importación XLSX/CSV**, opera el día de carrera con la **estación de meta offline** y el tablero de salidas, corrige marcas con auditoría, publica la clasificación **en vivo por push (Reverb)** y la cierra de forma **reversible** con planillas PDF, exportaciones CSV/XLSX y panel de operación con health checks. El único bloque grande diferido formalmente es la **liga por puntos (v2)** — decisión documentada en la tabla de paridad ([docs/analisis/paridad-pantallas.md](docs/analisis/paridad-pantallas.md)). En la lista siguiente, cada funcionalidad se marca como **[✔ Hecho]** o **[v2]** (diferida, con su tique):
 
-- **[Simulado → v2] Eventos y configuración**: fases del evento, carreras/distancias, categorías por rango de edad (individual/equipo) con recategorización en lote y previsualización, oleadas con reprogramación en bloque y hora programada + real. *En el corte 1 el evento llega sembrado por seeders.*
-- **[Simulado → v2] Directorio**: organizaciones/clubes y regiones, personas y cuentas separadas (persona ≠ cuenta) con roles e invitaciones, equipos con miembros y detección de duplicados. *En el corte 1, personas, clubes y equipos sintéticos por seeders.*
-- **[Simulado → v2] Inscripciones y dorsales**: alta individual y de equipo con unicidad persona-evento, ajustes acumulables de penalización/bonificación, asignación automática de dorsal, importación XLSX con previsualización e informe de filas rechazadas, planillas PDF de inscripción (dompdf). *En el corte 1 las inscripciones y dorsales se siembran.*
-- **[v2] Salida**: check-in con contadores en vivo, salidas por oleada con deshacer sin sobrescribir la hora programada. *En el corte 1 la hora real de salida de cada oleada se siembra.*
-- **[Corte 1] Cronometraje offline**: estación de meta instalable como PWA, captura local en IndexedDB (< 50 ms), Enter sin dorsal = marca huérfana, sincronización idempotente por lotes, reloj con desfase corregido y doble estación de respaldo. *La doble estación es v2.*
-- **[v2] Correcciones auditadas**: marcas inmutables (append-only), bitácora en vivo, reasignación/ajuste/anulación con motivo, previsualización y reversión. *La inmutabilidad de la marca existe desde el corte 1; la corrección con previsualización es v2.*
-- **[Corte 1] Clasificación y resultados**: cálculo en el servidor (posiciones general/categoría/género con `RANK()` en job), leaderboard en vivo por deltas < 2 s, pantallas públicas sin login y sin datos personales, modo kiosco y publicación de resultados oficiales. *Modo kiosco y publicación oficial son v2.*
-- **[v2] Liga configurable**: campeonatos y esquemas de puntos en base de datos (cero IDs en código), tabla pública de standings.
-- **[Corte 1 · sondeo] Tiempo real**: Reverb con canales por evento (público sin PII y privado operativo), payloads versionados con `seq` y resincronización, degradación a polling si el websocket cae — la marca nunca falla por un fallo de broadcast. *El corte 1 arranca con sondeo periódico; Reverb se activa cuando el flujo funciona.*
-- **[v2] Operación**: panel de salud (cola, Reverb, backups), backups cifrados automáticos, runbook, logs estructurados y métricas.
-- **[Corte 1 · estación] Acceso**: menú y botones generados desde los permisos reales del servidor (spatie/laravel-permission), tokens de dispositivo para estaciones y 2FA para administración (v2). *Del corte 1: emparejamiento y token de la estación; el panel completo por permisos es v2.*
+- **[✔ Hecho] Eventos y configuración**: fases del evento, CRUD de carreras/distancias, categorías por rango de edad (individual/equipo) con recategorización en lote y previsualización, oleadas con reprogramación en bloque y hora programada + real, pantalla de distancias. *(TQ-024…026, TQ-038, TQ-040/041.)*
+- **[✔ Hecho] Directorio**: organizaciones/clubes y regiones, personas y cuentas separadas (persona ≠ cuenta) con roles, equipos con miembros, documento enmascarado en listados (RNF-13) y **detección y fusión de personas duplicadas** con auditoría. *(TQ-003, TQ-027/028, TQ-056.)*
+- **[✔ Hecho] Inscripciones y dorsales**: alta individual y de equipo con unicidad persona-evento, categoría automática previsualizada en vivo, ajustes acumulables de penalización/bonificación, asignación automática de dorsal con **bloques por carrera**, importación XLSX/CSV con previsualización fiel e informe por fila, planillas PDF de inscripción (dompdf) y exportaciones CSV/XLSX con PII disciplinada. *(TQ-029/030, TQ-036…039, TQ-046, TQ-049/050, TQ-055.)*
+- **[✔ Hecho] Salida**: check-in con contadores en vivo sobre el total de la oleada, tablero de salidas con reloj resincronizado, salida real de oleada y deshacer. *(TQ-013, TQ-042.)*
+- **[✔ Hecho] Cronometraje offline**: estación de meta instalable como PWA, captura local en IndexedDB (< 50 ms), Enter sin dorsal = marca huérfana, sincronización idempotente por lotes con backoff, reloj con desfase corregido y **captura cruzada entre estaciones probada en ensayo real** (4 estaciones, corte de red de 10 min, 0 marcas perdidas/0 duplicadas). *(TQ-020…023, TQ-043/044.)*
+- **[✔ Hecho] Correcciones auditadas**: marcas inmutables (append-only), bitácora en vivo, corrección ajustar/reasignar/anular con motivo obligatorio, confirmación y reversión; la última corrección decide (`EffectiveMarks`) y la marca original queda intacta. *(TQ-014.)*
+- **[✔ Hecho] Clasificación y resultados**: cálculo en el servidor (posiciones general/categoría/género con `RANK()` en job), leaderboard en vivo **por push** con resaltado ≤ 30 s y resync por gap de `seq`, pantallas públicas sin login y sin datos personales, modo kiosco, cierre/publicación oficial **reversible** (`ReopenEvent`) y exportación de la clasificación CSV/XLSX desde la misma query del tablero. *(TQ-015, TQ-032, TQ-034, TQ-037, TQ-050.)*
+- **[v2] Liga configurable**: campeonatos y esquemas de puntos en base de datos (cero IDs en código), tabla pública de standings — única pieza grande diferida, documentada en la paridad de pantallas.
+- **[✔ Hecho] Tiempo real**: Reverb con canales por evento (público sin PII y privado operativo), eventos de dominio tras commit, broadcast en cola **best-effort** con sondeo de respaldo (enmienda ADR-013) — la marca nunca falla por un fallo de broadcast. *(TQ-016…019.)*
+- **[✔ Hecho] Operación**: panel de operación con métricas reales y health checks best-effort (BD/Redis/Reverb), logs estructurados JSON con contexto de petición (sin PII), comando `ops:backup` (mysqldump seguro con gzip) y runbook de operación con emergencias. *(TQ-033/035, TQ-051…053.)*
+- **[✔ Hecho] Acceso**: login por sesiones (documento o correo, bloqueo por intentos), menú y botones generados desde los permisos reales del servidor (spatie/laravel-permission, matriz probada), tokens de dispositivo para estaciones (`station:token`), PWA base instalable e i18n es-VE completo. 2FA para administración (v2). *(TQ-002…008.)*
 
 Detalle completo por requisito: [spec/02-srs.md](spec/02-srs.md) §3 (RF) y §4 (RNF).
 
@@ -125,7 +127,7 @@ Principios de experiencia:
 └──────────────────────────────────────────────┘
 ```
 
-Capturas y videotutorial: se adjuntarán con el MVP de la nueva interfaz.
+La interfaz real se verifica en local tras el arranque de §1.4: el seeder deja el día de carrera sembrado, con la portada y la clasificación en vivo navegables sin sesión en `/` y `/e/vuela-caracas-21k`, el panel operativo por permisos y la estación de meta en `/station`.
 
 ### **1.4. Instrucciones de instalación:**
 
@@ -142,7 +144,26 @@ Capturas y videotutorial: se adjuntarán con el MVP de la nueva interfaz.
 
 > **Nota importante:** **NO se migra ninguna conexión ni dato de versiones anteriores.** La base de datos nace vacía de las migraciones y se puebla con seeders sintéticos; no existen datos reales de personas en el repositorio. Reglas de oro completas en [spec/README.md](spec/README.md) §4.
 
-**Estado:** el código se construye por épicas ([spec/04-backlog/](spec/04-backlog/README.md)) siguiendo el roadmap ([spec/08-roadmap.md](spec/08-roadmap.md)); estas instrucciones describen el arranque limpio objetivo del nuevo sistema.
+**Estado:** sistema construido y operativo hasta la versión 0.45 ([CHANGELOG.md](CHANGELOG.md)): ciclo de vida del evento completo — configuración, inscripciones, día de carrera offline/tiempo real, correcciones, cierre reversible, PDF/exportaciones y operación. Suite en verde: **594 tests Pest** + Playwright E2E, Larastan 8 y Pint limpios.
+
+#### Credenciales de prueba (100 % sintéticas, creadas por el seeder)
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Superadmin | `admin@tdchronos.test` | `tdchronos-admin-2026` |
+| Organizador | `organizador@tdchronos.test` | `tdchronos-organizador-2026` |
+| Cronometrador | `cronometrador@tdchronos.test` | `tdchronos-cronometrador-2026` |
+
+El login del panel (`/login`) acepta correo o documento. La estación de meta (`/station`) no usa sesión: se empareja con el token de dispositivo que emite `php artisan station:token {ulid-del-evento}` (el token se pega una sola vez en la pantalla).
+
+#### Pasos de verificación (flujo principal)
+
+1. `php artisan migrate:fresh --seed` — deja el evento demo `vuela-caracas-21k` **listo para ver**: llegadas del día de carrera (~60 % de los individuales + 2 equipos), recálculo ejecutado (ranking público con datos), check-in parcial (~70 %) para los KPI del tablero y rango de dorsales 100–500 en la 21K.
+2. **Público sin sesión**: abrir `/` (portada + Acerca de, tema claro/oscuro) y `/e/vuela-caracas-21k` (clasificación en vivo con datos, filtros por carrera/categoría y resaltado de llegadas — sin ninguna PII).
+3. **Panel**: iniciar sesión como `admin@tdchronos.test` → configurar carreras, categorías y oleadas, inscribir (individual/equipo/importación), ver el ranking en `/events/{ulid}/results`, el tablero de salidas con check-in, la bitácora con corrección 1/2/3 y el panel de operación `/events/{ulid}/ops` con métricas y health checks.
+4. **Estación offline**: `php artisan station:token {ulid}` → pegar el token en `/station` → capturar dorsales con la red desconectada (confirma verde en < 50 ms, cola visible) → reconectar y ver la sincronización idempotente (reenviar un lote no duplica).
+5. **Suite de pruebas**: `./vendor/bin/pest` (594 tests contra MySQL real), `npm run test:e2e` (Playwright smoke) y `npm run test:e2e:station` (ciclo offline E2E de la estación).
+6. **Ensayo de caos real**: `php artisan ensayo:m3` (300 inscritos, 4 estaciones por HTTP, corte de red de 10 min → acta en [docs/analisis/](docs/analisis/)); `--fast` como regresión rápida.
 
 ---
 
@@ -256,6 +277,8 @@ Invariantes y verificación: [spec/06-invariantes.md](spec/06-invariantes.md).
 - **Pruebas de caos**: broker detenido (la marca responde 200), red intermitente cada 30 s, 500 marcas offline, doble estación; criterio: 0 marcas perdidas y 0 duplicadas.
 - **Carga con k6**: ≥ 200 espectadores conectados con delta < 2 s p95; 60 marcas/min por estación con 4 estaciones simultáneas.
 - **Transversal**: Larastan 8, Pint, gitleaks, `composer audit` y una prueba automática de ausencia de PII en respuestas públicas.
+
+**Estado real (v0.45):** suite en verde con **594 tests Pest** (unit, feature, arquitectura, rutas/middleware, esquema, PWA, i18n, caos del tiempo real y E2E del ciclo offline de la estación) corriendo contra MySQL real, con Larastan nivel 8 y Pint limpios y CI en GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)). **Playwright**: suites `smoke` y `estacion-offline` (6 specs verdes). **Ensayo real de sede (M3)** ([docs/analisis/ensayo-m3-20261128-151145.md](docs/analisis/ensayo-m3-20261128-151145.md)): 300 inscritos sintéticos, 4 estaciones con tokens por HTTP, corte de red de 10 min → **0 marcas perdidas, 0 duplicadas, conciliación 300/300**, latencia POST→resultados p95 **1797 ms** (< 2 s). El ensayo destapó y corrigió un bug real de truncado de milisegundos en el motor (prueba de regresión roja primero).
 
 Estrategia completa (pirámide, suites, gates de CI y trazabilidad prueba ↔ requisito/HU/épica/invariante): [spec/07-tests.md](spec/07-tests.md).
 
@@ -653,6 +676,7 @@ Como **cronometrador**, quiero la estación de meta instalada como app en la tab
 - *Flujo principal:* abro la PWA instalada (emparejada una sola vez con un token de dispositivo) → se cae la red de la sede → tecleo dorsal + Enter y veo la confirmación verde en < 50 ms → Enter sin dorsal crea una marca huérfana → vuelve la red y la cola se sincroniza por lotes sin duplicados; los indicadores de pendientes y desfase de reloj están siempre visibles.
 - *Criterios de aceptación:* con la red desconectada se registran ≥ 500 marcas y no se pierde ninguna al recargar o cerrar el navegador; captura local < 50 ms; reenvío del mismo `client_mark_id` no duplica; Enter vacío crea huérfana sin teclear «0»; alerta si el desfase del reloj supera 1 s.
 - *Ref.:* RF-41, RF-82, RNF-01/RNF-04 · épicas EP-08 (dominio de cronometraje) y EP-27 (estación offline).
+- *Estado:* **implementada y probada** — captura IndexedDB con `client_mark_id`, sync idempotente por lotes y reloj por offset (TQ-021/022); suite E2E offline con doble envío certificado (TQ-023) y ensayo M3 real con corte de red: 0 perdidas/0 duplicadas.
 
 **Historia de Usuario 2 — Clasificación en vivo sin iniciar sesión (HU-52, Must)**
 
@@ -661,6 +685,7 @@ Como **espectador**, quiero la **pantalla de clasificación en vivo sin iniciar 
 - *Flujo principal:* escaneo el QR del evento → `/e/{slug}/…` carga la clasificación con filtros por categoría, género y distancia → cada llegada resalta la fila en menos de 2 segundos sin recargar la página → puedo verla a pantalla completa (modo kiosco).
 - *Criterios de aceptación:* accesible sin sesión y sin ningún dato personal en el payload (prueba automática de ausencia de documento/nacimiento/email/teléfono); delta < 2 s con ≥ 200 clientes conectados; posiciones calculadas en el backend y coincidentes con el resultado oficial al cerrar.
 - *Ref.:* RF-51, RF-52, RF-80 · épicas EP-09/EP-11 (dominio y tiempo real); pantalla ISSUE-137 en EP-25.
+- *Estado:* **implementada y probada** — `/e/{slug}` sin sesión, actualización por push de `mark.recorded` con resync por gap de `seq` (TQ-015/TQ-032), prueba automática de ausencia de PII y latencia real push→fila de 758 ms (E2E) y p95 1797 ms (ensayo M3).
 
 **Historia de Usuario 3 — Corrección de marcas con constancia (HU-49, Must)**
 
@@ -669,6 +694,7 @@ Como **juez**, quiero corregir una marca (ajustar hora, reasignar, anular) **con
 - *Flujo principal:* en la bitácora en vivo selecciono la marca dudosa → elijo la acción → el sistema muestra previsualización (y confirmación extra si el dorsal destino ya tiene llegada) → escribo el motivo y confirmo → la marca original conserva su valor (append-only) y la corrección queda en la línea de tiempo de la inscripción.
 - *Criterios de aceptación:* la hora original del cronómetro nunca se pierde; toda corrección registra quién, cuándo, antes/después e IP/estación; la reasignación a un dorsal con llegada exige confirmación explícita; cualquier corrección puede revertirse.
 - *Ref.:* RF-46…RF-50, RF-84 · épicas EP-08 (dominio) y EP-25 (pantallas de bitácora y corrección).
+- *Estado:* **implementada y probada** — bitácora `/marks` con estados derivados y corrección 1/2/3 (`EffectiveMarks`: la última corrección decide; la marca original queda intacta), motivo obligatorio y auditoría antes/después (TQ-014).
 
 ---
 
@@ -691,6 +717,7 @@ Como **juez**, quiero corregir una marca (ajustar hora, reasignar, anular) **con
 - Token revocado → mensaje claro y cola local preservada (nada se descarta por un 401/403).
 
 Definición completa: [spec/04-backlog/EP-27-estacion-offline-pwa.md](spec/04-backlog/EP-27-estacion-offline-pwa.md).
+*Estado:* **hecho** (TQ-022/TQ-023) — sync idempotente por lotes con backoff, reloj por offset contra `/time` y suite E2E offline certificando el doble envío; verificado en el ensayo M3 con corte de red real.
 
 **Ticket 2 (frontend) — ISSUE-137: Pantalla de clasificación en vivo (proyección) en Livewire**
 
@@ -709,6 +736,7 @@ Definición completa: [spec/04-backlog/EP-27-estacion-offline-pwa.md](spec/04-ba
 - Proyección de 4 h sin degradación de memoria ni listeners huérfanos.
 
 Definición completa: [spec/04-backlog/EP-25-pantallas-livewire.md](spec/04-backlog/EP-25-pantallas-livewire.md).
+*Estado:* **hecho** (TQ-015/TQ-032) — clasificación pública con filtros, resaltado ≤ 30 s, reloj, modo kiosco, push por Reverb con resync por gap y conciliación provisional == oficial probada al cerrar.
 
 **Ticket 3 (fundaciones) — ISSUE-105: Esqueleto Laravel 13 / PHP 8.4 y base de datos por migraciones**
 
@@ -728,6 +756,7 @@ Definición completa: [spec/04-backlog/EP-25-pantallas-livewire.md](spec/04-back
 - Reversibilidad de las migraciones probada en la PR (criterio G6 de la DoD).
 
 Definición completa: [spec/04-backlog/EP-24-fundaciones-livewire.md](spec/04-backlog/EP-24-fundaciones-livewire.md).
+*Estado:* **hecho** (TQ-001…009) — esqueleto montado con CI de los gates en orden, health check verificable, reglas Pest Arch y arranque limpio con seeders sintéticos.
 
 **Ticket 4 (backend) — ISSUE-156: Endpoint idempotente de marcas del servidor**
 
@@ -746,6 +775,7 @@ Definición completa: [spec/04-backlog/EP-24-fundaciones-livewire.md](spec/04-ba
 - Prueba de extremo a extremo del flujo: lote → duplicado por reenvío → huérfana por dorsal desconocido.
 
 Definición completa: [spec/04-backlog/README.md](spec/04-backlog/README.md) §5.
+*Estado:* **hecho** (núcleo del primer corte, ISSUE-156) — endpoint transaccional por lote con idempotencia por `client_mark_id`, prueba E2E lote → reenvío duplicado → huérfana, y auth Sanctum `device:marks`.
 
 **Ticket 5 (base de datos) — ISSUE-157: Migraciones del núcleo con pruebas de esquema**
 
@@ -763,25 +793,27 @@ Definición completa: [spec/04-backlog/README.md](spec/04-backlog/README.md) §5
 - Todas las migraciones reversibles.
 
 Definición completa: [spec/04-backlog/README.md](spec/04-backlog/README.md) §5.
+*Estado:* **hecho** (ISSUE-157) — migraciones del núcleo con pruebas de esquema contra `information_schema` y triggers que rechazan UPDATE/DELETE sobre `timing_marks`; reversibilidad probada (rollback → migrate → fresh).
 
 ---
 
 ## 7. Pull requests
 
-**Política (GitHub):** una rama `feature/entrega-N-<iniciales>` por entrega en este repositorio, integrada a `main` por PR; el código del sistema seguirá la misma política, una PR por épica. Toda PR debe cumplir la Definition of Done (criterios G1–G15, [spec/05-dod.md](spec/05-dod.md)): criterios de la issue verificados E2E, pruebas nuevas pasando, cobertura ≥ 80 % en dominio crítico, Larastan 8 y Pint limpios, migraciones reversibles, revisión de PII, gitleaks verde, documentación/OpenAPI actualizada y, si cambia la UX de meta, prueba con un cronometrador real. Merge solo con CI en verde ([spec/07-tests.md](spec/07-tests.md) §3).
+**Política (GitHub):** una rama `feature/entrega-N-<iniciales>` por entrega en este repositorio, integrada a `main` por PR; el código siguió la misma política por épicas. Toda PR debe cumplir la Definition of Done (criterios G1–G15, [spec/05-dod.md](spec/05-dod.md)): criterios de la issue verificados E2E, pruebas nuevas pasando, cobertura ≥ 80 % en dominio crítico, Larastan 8 y Pint limpios, migraciones reversibles, revisión de PII, gitleaks verde, documentación/OpenAPI actualizada y, si cambia la UX de meta, prueba con un cronometrador real. Merge solo con CI en verde ([spec/07-tests.md](spec/07-tests.md) §3).
 
 **Pull Request 1 — Entrega 1: documentación del proyecto**
 
-- Rama: `feature/entrega-1-ol-gt` → `main` (este repositorio)
-- Contenido: `readme.md` (este documento), `prompts.md` y la carpeta `spec/` completa
-- Estado: por abrir
+- Rama: `feature/entrega-1-ol-gt` → `main` (este repositorio), integrada por merge (commits 1bff889/0e7bb00/30488bc)
+- Contenido: `readme.md`, `prompts.md` y la carpeta `spec/` completa (PRD, SRS, ADR-010…018, backlog EP-24…27, DoD, invariantes, estrategia de pruebas y roadmap)
+- Estado: **mergeada**
 
-**Pull Request 2 — Fundaciones del nuevo sistema (épica EP-24)**
+**Pull Requests #1, #58 y #59 — Entrega 2: fundaciones, núcleo del primer corte, panel operativo y F2**
 
-- Contenido previsto: esqueleto Laravel 13 + PHP 8.4 con base de datos por migraciones y seeders sintéticos ([ISSUE-105](spec/04-backlog/EP-24-fundaciones-livewire.md)), Docker/CI, autenticación por sesiones, roles y permisos spatie con matriz de políticas probada, esqueleto Livewire con menú por permisos reales y Reverb operativo con pruebas de fallo.
-- Estado: planificada
+- Rama: `feature/entrega-2-ol-gt` → `main`, **mergeadas el 2026-11-29**
+- Contenido: la construcción completa del sistema en 66+ commits versionados (uno por fase de tique): esqueleto Laravel 13/PHP 8.4 + CI (ISSUE-105), migraciones del núcleo append-only (ISSUE-157), API idempotente (ISSUE-156), panel por permisos, día de carrera (captura, salidas, bitácora/corrección, ranking), tiempo real Reverb (EP-26), estación offline (EP-27), configuración/directorio/inscripciones/cierre reversible/PDF/importador/exportaciones/operación (ISSUE-160…166), ensayo M3 y demo navegable (0.44–0.45)
+- Estado: **mergeadas** — registro del trabajo en [tiques/INDEX.md](tiques/INDEX.md) (TQ-001…TQ-058) y [CHANGELOG.md](CHANGELOG.md)
 
-**Pull Request 3 — Estación de cronometraje offline (épica EP-27)**
+**Entrega final — rama `final-project-ol-gt` (esta entrega)**
 
-- Contenido previsto: shell PWA, captura en IndexedDB con `client_mark_id`, sincronización idempotente por lotes, reloj con offset y suite de caos con 0 marcas perdidas ([spec/04-backlog/EP-27-estacion-offline-pwa.md](spec/04-backlog/EP-27-estacion-offline-pwa.md)).
-- Estado: planificada
+- Contenido: consolidación de la documentación final — `readme.md` con credenciales de prueba y pasos de verificación, y `prompts.md` con el registro de IA del ciclo completo (herramientas, flujo de trabajo, prompts representativos y criterio humano)
+- Estado: **rama de entrega** — por instrucción del curso, la entrega final es rama + formulario (Typeform), sin Pull Request

@@ -3,6 +3,10 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/); versionado SemVer.
 
+## [0.45.1] - 2026-12-09
+### 📝 Documentación
+- **Entrega final (rama `final-project-ol-gt`)**: consolidación de la documentación de entrega del proyecto. `readme.md` con **credenciales de prueba** (tabla de cuentas sintéticas del seeder), **pasos de verificación** del flujo principal (demo navegable, panel, estación offline con `station:token`, `pest` 594 tests, `ensayo:m3`), estado real `[✔ Hecho]` de las funcionalidades v0.45 con sus tiques, estado real de los tests (Pest + Playwright + ensayo M3: 0 perdidas/0 duplicadas, p95 1797 ms), PRs reales de las entregas 1 y 2 (mergeadas) y la rama final como entrega (sin PR, por instrucción del curso); retirada la promesa de videotutorial (la evidencia es repo + credenciales). `prompts.md` reescrito con el **registro de IA del ciclo completo**: herramientas y modelos (Claude Code + orquestador/subagentes, ZCode/GLM), contexto avanzado (spec/, CLAUDE.md, tiques, gates, hook anti-autoría), flujo SDD real, **criterio humano** y prompts reales por sección con evidencia tique/commit/CHANGELOG — eliminada la nota de "fase de especificación".
+
 ## [0.45.0] - 2026-11-29
 ### 🚀 Agregado
 - **Navegación pública** (TQ-058 · ISSUE-167): menú superior compartido en toda la superficie pública (portada `/`, evento `/e/{slug}` y la nueva **Acerca de**) con marca, Inicio, Acerca de, acceso a Iniciar sesión/Ir al panel y **conmutador de vista clara** reutilizando el mecanismo del panel (`tc.theme` + `.dark`); pie de página con copyright y año en curso. Vista `Acerca de` (`/about`) con el resumen del aplicativo y sus puntos clave. Portada y clasificación pública migradas de utilidades oscuras fijas a variables del tema (claro/oscuro real). Ajuste: `/about` en la lista blanca de rutas públicas del test de middleware. Suite a **594 tests** (4 nuevas).
