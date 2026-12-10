@@ -3,6 +3,10 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/); versionado SemVer.
 
+## [0.45.2] - 2026-12-09
+### 📝 Documentación
+- **URL de producción en el readme**: el proyecto está desplegado y navegable en https://tdchronos-ai4devs-production-5tqpne.laravel.cloud (Laravel Cloud) — §0.4 la declara como URL del proyecto con el evento demo sembrado (día de carrera visible al abrir), §1.3/§1.4 integran el despliegue en la verificación: los pasos 2 y 3 (público sin sesión + panel con credenciales de prueba) se pueden seguir sin instalar nada, y los pasos 1/4/5/6 quedan como verificación local. La evidencia de la entrega pasa a ser **URL desplegada + credenciales de prueba** (la opción más fuerte del checklist), además del repo.
+
 ## [0.45.1] - 2026-12-09
 ### 📝 Documentación
 - **Entrega final (rama `final-project-ol-gt`)**: consolidación de la documentación de entrega del proyecto. `readme.md` con **credenciales de prueba** (tabla de cuentas sintéticas del seeder), **pasos de verificación** del flujo principal (demo navegable, panel, estación offline con `station:token`, `pest` 594 tests, `ensayo:m3`), estado real `[✔ Hecho]` de las funcionalidades v0.45 con sus tiques, estado real de los tests (Pest + Playwright + ensayo M3: 0 perdidas/0 duplicadas, p95 1797 ms), PRs reales de las entregas 1 y 2 (mergeadas) y la rama final como entrega (sin PR, por instrucción del curso); retirada la promesa de videotutorial (la evidencia es repo + credenciales). `prompts.md` reescrito con el **registro de IA del ciclo completo**: herramientas y modelos (Claude Code + orquestador/subagentes, ZCode/GLM), contexto avanzado (spec/, CLAUDE.md, tiques, gates, hook anti-autoría), flujo SDD real, **criterio humano** y prompts reales por sección con evidencia tique/commit/CHANGELOG — eliminada la nota de "fase de especificación".

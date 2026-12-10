@@ -35,9 +35,11 @@ Es una reconstrucción completa desde cero sobre **Laravel 13 + Livewire 4 (stac
 
 ### **0.4. URL del proyecto:**
 
-https://github.com/oscarescalando/AI4Devs-finalproject
+**Desplegado y navegable:** https://tdchronos-ai4devs-production-5tqpne.laravel.cloud
 
-No hay despliegue público: la evidencia de funcionamiento es el propio repositorio con **credenciales de prueba y pasos de verificación** (§1.4) — `php artisan migrate:fresh --seed` deja el evento demo con el día de carrera ya sembrado (llegadas, ranking recalculado y check-in parcial) y navegable en local.
+**Repositorio:** https://github.com/oscarescalando/AI4Devs-finalproject
+
+El despliegue corre con el mismo seeder de la entrega: el evento demo `vuela-caracas-21k` queda con el **día de carrera ya sembrado** (llegadas del día, ranking recalculado y check-in parcial), por lo que la clasificación pública se ve con datos al abrir — sin instalar nada y con las **credenciales de prueba** de §1.4 para entrar al panel. Si se prefiere verificación local, `php artisan migrate:fresh --seed` reproduce exactamente ese entorno (§1.4).
 
 ### 0.5. URL o archivo comprimido del repositorio
 
@@ -127,7 +129,7 @@ Principios de experiencia:
 └──────────────────────────────────────────────┘
 ```
 
-La interfaz real se verifica en local tras el arranque de §1.4: el seeder deja el día de carrera sembrado, con la portada y la clasificación en vivo navegables sin sesión en `/` y `/e/vuela-caracas-21k`, el panel operativo por permisos y la estación de meta en `/station`.
+La interfaz real se puede ver de dos formas: en el **despliegue público** (https://tdchronos-ai4devs-production-5tqpne.laravel.cloud) o en local tras el arranque de §1.4 — en ambos casos el seeder deja el día de carrera sembrado, con la portada y la clasificación en vivo navegables sin sesión en `/` y `/e/vuela-caracas-21k`, el panel operativo por permisos y la estación de meta en `/station`.
 
 ### **1.4. Instrucciones de instalación:**
 
@@ -157,6 +159,8 @@ La interfaz real se verifica en local tras el arranque de §1.4: el seeder deja 
 El login del panel (`/login`) acepta correo o documento. La estación de meta (`/station`) no usa sesión: se empareja con el token de dispositivo que emite `php artisan station:token {ulid-del-evento}` (el token se pega una sola vez en la pantalla).
 
 #### Pasos de verificación (flujo principal)
+
+**Opción A — en el despliegue (sin instalar nada):** abrir https://tdchronos-ai4devs-production-5tqpne.laravel.cloud y seguir los pasos 2 y 3 con las credenciales de arriba; la base ya viene sembrada con el día de carrera. (Los pasos 1, 4, 5 y 6 requieren entorno local.)
 
 1. `php artisan migrate:fresh --seed` — deja el evento demo `vuela-caracas-21k` **listo para ver**: llegadas del día de carrera (~60 % de los individuales + 2 equipos), recálculo ejecutado (ranking público con datos), check-in parcial (~70 %) para los KPI del tablero y rango de dorsales 100–500 en la 21K.
 2. **Público sin sesión**: abrir `/` (portada + Acerca de, tema claro/oscuro) y `/e/vuela-caracas-21k` (clasificación en vivo con datos, filtros por carrera/categoría y resaltado de llegadas — sin ninguna PII).
